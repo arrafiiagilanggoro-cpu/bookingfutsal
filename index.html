@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutsalHub — Sistem Booking Futsal & POS Kasir</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS Terpisah -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Top Header Bar -->
+    <header class="bg-[#1f0915] border-b border-pink-900/40 text-white px-4 py-3 flex justify-between items-center shadow-md">
+        <div class="flex items-center gap-3">
+            <div class="bg-gradient-to-tr from-pink-600 to-rose-500 p-2 rounded-xl text-white shadow-lg">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-base tracking-wide font-display text-pink-200">FUTSALHUB VENUE SYSTEM</h1>
+                <p class="text-[11px] text-pink-300/80">Official Admin & Booking Portal | ARRAFII AGIL ANGGORO</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="text-right hidden sm:block">
+                <div id="live-clock" class="text-xs font-mono font-bold text-pink-200">--:--:-- WIB</div>
+                <div class="text-[10px] text-pink-300/70">Venue Kasir Online Aktif</div>
+            </div>
+            <button onclick="navigate('public-booking')" class="bg-pink-600 hover:bg-pink-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+                <span>Buka Portal Publik</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <div class="flex-1 flex overflow-hidden">
+        
+        <!-- Sidebar Navigasi -->
+        <aside class="w-64 app-sidebar flex flex-col justify-between hidden md:flex sidebar-scroll overflow-y-auto">
+            <div class="p-4 space-y-6">
+                <!-- Brand / Logo -->
+                <div class="flex items-center gap-3 px-2 py-1">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center font-black text-white text-lg shadow-md">
+                        FH
+                    </div>
+                    <div>
+                        <div class="font-black text-white text-sm tracking-wide">FUTSALHUB</div>
+                        <div class="text-[10px] text-pink-300">POS & Booking System</div>
+                    </div>
+                </div>
+
+                <!-- Menu Operasional -->
+                <div class="space-y-1">
+                    <div class="px-4 text-[10px] font-bold text-pink-300 uppercase tracking-wider mb-2">Operasional Kasir</div>
+                    <button onclick="navigate('settings')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-left active">
+                        <i data-lucide="settings" class="w-5 h-5"></i>
+                        <span>Pengaturan Venue</span>
+                    </button>
+                    <button onclick="navigate('walk-in')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-left">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                        <span>POS / Walk-In</span>
+                    </button>
+                    <button onclick="navigate('pos-retail')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-left">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span>POS Eceran & F&B</span>
+                    </button>
+                    <button onclick="navigate('transactions')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-left">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                        <span>Data Transaksi</span>
+                    </button>
+                    <button onclick="navigate('block-schedule')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-left">
+                        <i data-lucide="calendar-off" class="w-5 h-5"></i>
+                        <span>Blokir Jadwal</span>
+                    </button>
+                </div>
+
+                <!-- Menu Pelanggan / Publik -->
+                <div class="space-y-1">
+                    <div class="px-4 text-[10px] font-bold text-pink-300 uppercase tracking-wider mb-2">Portal Pelanggan</div>
+                    <button onclick="navigate('public-booking')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-left bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-md">
+                        <i data-lucide="globe" class="w-5 h-5"></i>
+                        <span>🌐 Halaman Booking Online</span>
+                    </button>
+                </div>
+
+                <!-- Menu Manajemen Owner -->
+                <div class="space-y-1">
+                    <div class="px-4 text-[10px] font-bold text-pink-300 uppercase tracking-wider mb-2">Manajemen Owner</div>
+                    <button onclick="navigate('reports')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-left">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                        <span>Laporan Laba Rugi</span>
+                    </button>
+                    <button onclick="navigate('courts')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-left">
+                        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                        <span>Kelola Lapangan</span>
+                    </button>
+                    <button onclick="navigate('expenses')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-left">
+                        <i data-lucide="wallet" class="w-5 h-5"></i>
+                        <span>Catat Pengeluaran</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer Sidebar Admin -->
+            <div class="p-4 border-t border-pink-900/40 text-xs text-pink-300 bg-black/20">
+                <div class="font-bold text-white">ARRAFII AGIL ANGGORO</div>
+                <div class="text-[10px] text-pink-300/80">Admin Resmi FutsalHub</div>
+            </div>
+        </aside>
+
+        <!-- Area Konten Utama -->
+        <main class="flex-1 overflow-y-auto p-4 sm:p-8 pink-wallpaper-area">
+            
+            <!-- PAGE 1: PENGATURAN GLOBAL VENUE -->
+            <div id="page-settings" class="page-content space-y-6">
+                <div class="card-pink p-6">
+                    <h2 class="text-xl font-bold text-pink-900 mb-1 font-display">Pengaturan Global Venue</h2>
+                    <p class="text-xs text-slate-600 mb-6">Atur profil gedung, rekening pembayaran resmi atas nama ARRAFII AGIL ANGGORO, link Google Maps, dan peraturan venue.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-pink-900 mb-1">Nama Venue / GOR:</label>
+                            <input type="text" id="set-name" value="FUTSALHUB CHAMPION ARENA" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-pink-900 mb-1">Nomor WhatsApp Admin:</label>
+                            <input type="text" id="set-whatsapp" value="081398863711" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-pink-900 mb-1">Alamat Lengkap Venue:</label>
+                            <input type="text" id="set-address" value="Jl. Sudirman No. 123, Depok, Jawa Barat" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-pink-900 mb-1">Link Google Maps (URL):</label>
+                            <input type="text" id="set-maps-url" value="https://maps.app.goo.gl/g7kadRGZb8BWPuQ38" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-pink-900 mb-1">Email Resmi Venue:</label>
+                            <input type="text" id="set-email" value="arrafiiagilanggoro@gmail.com" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white">
+                        </div>
+                    </div>
+
+                    <!-- Rekening Resmi -->
+                    <div class="mt-6 bg-pink-50 p-4 rounded-xl border border-pink-200">
+                        <h4 class="font-bold text-sm text-pink-900 mb-2">Rekening Pembayaran Resmi Venue (ARRAFII AGIL ANGGORO)</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-pink-200">
+                                <div class="font-bold text-pink-800">BCA: 7152351545</div>
+                                <div class="text-slate-600">A/N: ARRAFII AGIL ANGGORO</div>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-pink-200">
+                                <div class="font-bold text-pink-800">MANDIRI: 1270011816434</div>
+                                <div class="text-slate-600">A/N: ARRAFII AGIL ANGGORO</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="saveVenueSettings()" class="btn-pink-primary px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+                            Simpan Pengaturan Venue
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 2: POS / WALK-IN BOOKING -->
+            <div id="page-walk-in" class="page-content hidden space-y-6">
+                <div class="card-pink p-6">
+                    <h2 class="text-xl font-bold text-pink-900 mb-1 font-display">POS Kasir & Walk-In Booking</h2>
+                    <p class="text-xs text-slate-600 mb-6">Pilih jadwal lapangan, kelola slot jam interaktif, dan cetak struk kasir resmi.</p>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-pink-900 mb-1">Tanggal Booking:</label>
+                                    <input type="date" id="walkin-date" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white" onchange="renderWalkInSlots()">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-pink-900 mb-1">Pilih Lapangan:</label>
+                                    <select id="walkin-court" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white" onchange="renderWalkInSlots()">
+                                        <!-- Dinamis -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-2xl border border-pink-200">
+                                <h4 class="font-bold text-sm text-pink-900 mb-3 flex items-center gap-2">
+                                    <i data-lucide="clock" class="w-4 h-4 text-pink-600"></i> Pilih Slot Jam Main (Multi-Jam)
+                                </h4>
+                                <div id="walkin-hours-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                                    <!-- Dinamis -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-white p-5 rounded-2xl border border-pink-200 space-y-4">
+                                <h4 class="font-bold text-sm text-pink-900 border-b border-pink-100 pb-2">Detail Transaksi Kasir</h4>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Tim / Pelanggan:</label>
+                                    <input type="text" id="walkin-customer" placeholder="Contoh: Garuda FC" class="w-full input-pink p-2.5 rounded-xl text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp:</label>
+                                    <input type="text" id="walkin-phone" placeholder="Contoh: 08123456789" class="w-full input-pink p-2.5 rounded-xl text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran:</label>
+                                    <select id="walkin-payment" class="w-full input-pink p-2.5 rounded-xl text-sm">
+                                        <option value="Tunai">Tunai / Cash di Venue</option>
+                                        <option value="Transfer BCA (7152351545)">Transfer BCA (7152351545) A/N ARRAFII AGIL ANGGORO</option>
+                                        <option value="Transfer Mandiri (1270011816434)">Transfer Mandiri (1270011816434) A/N ARRAFII AGIL ANGGORO</option>
+                                    </select>
+                                </div>
+
+                                <div class="bg-pink-50 p-3 rounded-xl border border-pink-200 text-xs space-y-1">
+                                    <div class="flex justify-between"><span>Durasi:</span> <span id="walkin-summary-dur" class="font-bold">0 Jam</span></div>
+                                    <div class="flex justify-between font-bold text-rose-700 text-sm pt-1 border-t border-pink-200"><span>Total:</span> <span id="walkin-summary-total">Rp 0</span></div>
+                                </div>
+
+                                <button onclick="processWalkInBooking()" class="w-full btn-pink-primary py-3 rounded-xl font-bold text-xs uppercase tracking-wider">
+                                    Proses & Cetak Struk
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 3: POS ECERAN & F&B -->
+            <div id="page-pos-retail" class="page-content hidden space-y-6">
+                <div class="card-pink p-6">
+                    <h2 class="text-xl font-bold text-pink-900 mb-1 font-display">POS Eceran & Perlengkapan</h2>
+                    <p class="text-xs text-slate-600 mb-6">Penjualan minuman, sewa rompi, dan bola futsal.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="md:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-4" id="retail-items-grid">
+                            <!-- Dinamis produk -->
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-pink-200 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-pink-900 border-b pb-2 mb-3">Keranjang Belanja Eceran</h4>
+                                <div id="retail-cart-list" class="space-y-2 text-xs max-h-60 overflow-y-auto mb-4">
+                                    <p class="text-slate-400">Keranjang masih kosong.</p>
+                                </div>
+                            </div>
+                            <div class="border-t pt-3 space-y-3">
+                                <div class="flex justify-between font-bold text-sm">
+                                    <span>Total Belanja:</span>
+                                    <span id="retail-cart-total" class="text-rose-700">Rp 0</span>
+                                </div>
+                                <button onclick="checkoutRetail()" class="w-full btn-pink-primary py-2.5 rounded-xl font-bold text-xs uppercase">
+                                    Bayar & Selesaikan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 4: DATA TRANSAKSI -->
+            <div id="page-transactions" class="page-content hidden space-y-6">
+                <div class="card-pink p-6">
+                    <h2 class="text-xl font-bold text-pink-900 mb-1 font-display">Data Transaksi & Struk</h2>
+                    <p class="text-xs text-slate-600 mb-6">Riwayat seluruh transaksi booking lapangan dan eceran.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-pink-100 text-pink-900 uppercase font-bold">
+                                <tr>
+                                    <th class="p-3">ID Inv</th>
+                                    <th class="p-3">Tanggal</th>
+                                    <th class="p-3">Pelanggan</th>
+                                    <th class="p-3">Jenis</th>
+                                    <th class="p-3">Total</th>
+                                    <th class="p-3">Status</th>
+                                    <th class="p-3 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-table-body" class="divide-y divide-pink-100">
+                                <!-- Dinamis -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 5: BLOKIR JADWAL -->
+            <div id="page-block-schedule" class="page-content hidden space-y-6">
+                <div class="card-pink p-6 max-w-xl mx-auto">
+                    <h2 class="text-xl font-bold text-pink-900 mb-1 font-display">Blokir Jadwal Lapangan</h2>
+                    <p class="text-xs text-slate-600 mb-6">Tutup jadwal lapangan untuk perawatan atau turnamen internal.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Blokir:</label>
+                            <input type="date" id="block-date" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Lapangan:</label>
+                            <select id="block-court" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white">
+                                <!-- Dinamis -->
+                            </select>
+                        </div>
+                        <button onclick="blockScheduleAction()" class="w-full btn-pink-primary py-3 rounded-xl font-bold text-xs uppercase">
+                            Blokir Jadwal Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 6: LAPORAN LABA RUGI -->
+            <div id="page-reports" class="page-content hidden space-y-6">
+                <div class="card-pink p-6">
+                    <h2 class="text-xl font-bold text-pink-900 mb-1 font-display">Laporan Laba Rugi Venue</h2>
+                    <p class="text-xs text-slate-600 mb-6">Ringkasan pendapatan kotor, pengeluaran, dan laba bersih.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-white p-4 rounded-xl border border-pink-200">
+                            <div class="text-xs text-slate-500 font-bold">Total Pendapatan (Omzet)</div>
+                            <div id="report-income" class="text-xl font-black text-pink-900 mt-1">Rp 0</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-pink-200">
+                            <div class="text-xs text-slate-500 font-bold">Total Pengeluaran</div>
+                            <div id="report-expense" class="text-xl font-black text-rose-700 mt-1">Rp 0</div>
+                        </div>
+                        <div class="bg-pink-900 text-white p-4 rounded-xl shadow">
+                            <div class="text-xs text-pink-200 font-bold">Laba Bersih (Net Profit)</div>
+                            <div id="report-net" class="text-xl font-black text-pink-300 mt-1">Rp 0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 7: KELOLA LAPANGAN -->
+            <div id="page-courts" class="page-content hidden space-y-6">
+                <div class="card-pink p-6">
+                    <h2 class="text-xl font-bold text-pink-900 mb-1 font-display">Kelola Data Lapangan</h2>
+                    <p class="text-xs text-slate-600 mb-6">Atur jenis lapangan, rumput, dan tarif sewa siang/malam.</p>
+                    <div id="courts-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Dinamis -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 8: CATAT PENGELUARAN -->
+            <div id="page-expenses" class="page-content hidden space-y-6">
+                <div class="card-pink p-6 max-w-xl mx-auto">
+                    <h2 class="text-xl font-bold text-pink-900 mb-1 font-display">Catat Pengeluaran Venue</h2>
+                    <p class="text-xs text-slate-600 mb-6">Catat biaya operasional, listrik, dan gaji karyawan.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Pengeluaran:</label>
+                            <input type="text" id="exp-desc" placeholder="Contoh: Bayar Listrik GOR Bulanan" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Biaya (Rp):</label>
+                            <input type="number" id="exp-amount" placeholder="Contoh: 500000" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white">
+                        </div>
+                        <button onclick="saveExpense()" class="w-full btn-pink-primary py-3 rounded-xl font-bold text-xs uppercase">
+                            Simpan Pengeluaran
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 9: HALAMAN BOOKING ONLINE PUBLIK (DARI RUMAH) -->
+            <div id="page-public-booking" class="page-content hidden space-y-6">
+                <div class="card-pink p-6 border-2 border-pink-400 bg-gradient-to-br from-pink-50 via-white to-rose-50 shadow-xl rounded-2xl">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-pink-200 pb-4 mb-6">
+                        <div>
+                            <span class="bg-pink-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Akses Mandiri Pelanggan (Dari Rumah)</span>
+                            <h2 class="text-2xl font-black text-pink-900 mt-1 font-display flex items-center gap-2">
+                                <i data-lucide="smartphone" class="w-7 h-7 text-pink-600"></i> Portal Booking Online FutsalHub
+                            </h2>
+                            <p class="text-xs text-pink-700 mt-1">Pesan jadwal lapangan futsal dari luar GOR, transfer ke rekening resmi, dan konfirmasi otomatis via WhatsApp Admin.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="window.open('https://maps.app.goo.gl/g7kadRGZb8BWPuQ38', '_blank')" class="bg-white border border-pink-300 hover:bg-pink-50 text-pink-800 text-xs px-3 py-2 rounded-xl font-bold flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-pink-600"></i> Buka Google Maps
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step Panduan Online Booking -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-white/80 p-4 rounded-xl border border-pink-200 shadow-sm flex items-start gap-3">
+                            <div class="bg-pink-600 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-pink-900">Pilih Tanggal & Lapangan</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Tentukan jadwal bermain dan slot jam kosong secara real-time.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/80 p-4 rounded-xl border border-pink-200 shadow-sm flex items-start gap-3">
+                            <div class="bg-pink-600 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-pink-900">Transfer Pembayaran</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">BCA / Mandiri A/N ARRAFII AGIL ANGGORO.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/80 p-4 rounded-xl border border-pink-200 shadow-sm flex items-start gap-3">
+                            <div class="bg-pink-600 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-sm text-pink-900">Kirim WA Otomatis</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Kirim detail pesanan ke admin (081398863711).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Input & Grid Slot Online -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-pink-900 mb-1">Pilih Tanggal Main:</label>
+                                    <input type="date" id="pub-booking-date" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white" onchange="renderPublicBookingSlots()">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-pink-900 mb-1">Pilih Lapangan:</label>
+                                    <select id="pub-court-select" class="w-full input-pink p-2.5 rounded-xl text-sm bg-white" onchange="renderPublicBookingSlots()">
+                                        <!-- Dinamis -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border border-pink-200 shadow-sm">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h4 class="font-bold text-sm text-pink-900 flex items-center gap-2">
+                                        <i data-lucide="clock" class="w-4 h-4 text-pink-600"></i> Pilih Jam Sesi (Bisa Multi-Jam)
+                                    </h4>
+                                    <span class="text-[11px] text-slate-500">*Siang: 08:00 - 17:00 | Malam: 17:00 - 24:00</span>
+                                </div>
+                                <div id="pub-hours-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                                    <!-- Dinamis -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-white p-5 rounded-2xl border border-pink-200 shadow-sm space-y-4">
+                                <h4 class="font-bold text-sm text-pink-900 border-b border-pink-100 pb-2 flex items-center gap-2">
+                                    <i data-lucide="file-text" class="w-4 h-4 text-pink-600"></i> Data Tim & Pembayaran
+                                </h4>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Tim / Klub:</label>
+                                    <input type="text" id="pub-team-name" placeholder="Contoh: Garuda Futsal FC" class="w-full input-pink p-2.5 rounded-xl text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp Pemesan:</label>
+                                    <input type="text" id="pub-team-phone" placeholder="Contoh: 08123456789" class="w-full input-pink p-2.5 rounded-xl text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran Transfer:</label>
+                                    <select id="pub-payment-method" class="w-full input-pink p-2.5 rounded-xl text-sm">
+                                        <option value="Transfer BCA (7152351545)">Transfer BCA - 7152351545 (A/N ARRAFII AGIL ANGGORO)</option>
+                                        <option value="Transfer Mandiri (1270011816434)">Transfer Mandiri - 1270011816434 (A/N ARRAFII AGIL ANGGORO)</option>
+                                    </select>
+                                </div>
+
+                                <div class="bg-pink-50 p-3 rounded-xl border border-pink-200 space-y-1.5 text-xs">
+                                    <div class="flex justify-between"><span class="text-slate-600">Total Durasi:</span> <span id="pub-summary-duration" class="font-bold text-pink-900">0 Jam</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-600">Estimasi Total:</span> <span id="pub-summary-total" class="font-bold text-rose-700 text-sm">Rp 0</span></div>
+                                    <div class="flex justify-between border-t border-pink-200 pt-1"><span class="text-slate-600">Wajib DP (50%):</span> <span id="pub-summary-dp" class="font-bold text-emerald-700">Rp 0</span></div>
+                                </div>
+
+                                <button onclick="submitPublicBooking()" class="w-full btn-pink-primary py-3 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg">
+                                    <i data-lucide="send" class="w-4 h-4"></i> Pesan & Kirim WA ke Admin
+                                </button>
+                            </div>
+
+                            <div class="bg-pink-900 text-white p-4 rounded-2xl shadow-inner space-y-2 text-xs">
+                                <h5 class="font-bold text-pink-200 flex items-center gap-1.5">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-pink-400"></i> Rekening Resmi Venue
+                                </h5>
+                                <p class="text-[11px] text-pink-100">Transfer ke rekening atas nama <b>ARRAFII AGIL ANGGORO</b>:</p>
+                                <div class="bg-black/30 p-2.5 rounded-xl space-y-1 font-mono text-[11px]">
+                                    <div>BCA: <span class="text-pink-300 font-bold">7152351545</span></div>
+                                    <div>MANDIRI: <span class="text-pink-300 font-bold">1270011816434</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal Struk Kasir Thermal -->
+    <div id="receipt-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-pink-200 space-y-4">
+            <div id="receipt-print-area" class="bg-white p-4 font-mono text-xs text-slate-800 space-y-3 border border-dashed border-slate-300 rounded-xl">
+                <!-- Struk Dinamis -->
+            </div>
+            <div class="flex gap-2">
+                <button onclick="sendWhatsAppConfirmation()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Kirim Konfirmasi WA
+                </button>
+                <button onclick="closeReceiptModal()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 py-2.5 rounded-xl text-xs font-bold">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+
+    <!-- Script Utama Terpisah -->
+    <script src="script.js"></script>
+</body>
+</html>
